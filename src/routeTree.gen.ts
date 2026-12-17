@@ -17,7 +17,6 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-
 const ApiGeminiRoute = ApiGeminiRouteImport.update({
   id: '/api/gemini',
   path: '/api/gemini',
@@ -45,6 +44,11 @@ export interface FileRouteTypes {
   id: '__root__' | '/' | '/api/gemini'
   fileRoutesById: FileRoutesById
 }
+export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
+  ApiGeminiRoute: typeof ApiGeminiRoute
+}
+
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/': {
@@ -62,11 +66,6 @@ declare module '@tanstack/react-router' {
       parentRoute: typeof rootRouteImport
     }
   }
-}
-
-export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  ApiGeminiRoute: typeof ApiGeminiRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
