@@ -11,9 +11,9 @@ export const GEMINI_API_BASE_URL = "https://generativelanguage.googleapis.com/v1
 
 /** Gemini model IDs. Change these to swap the underlying models. */
 export const MODELS = {
-  fast: "gemini-2.5-flash-lite",
-  pro: "gemini-2.5-flash",
-  thinking: "gemini-2.5-pro",
+  fast: "gemini-3.5-flash-lite",
+  pro: "gemini-3.5-flash-lite",
+  thinking: "gemini-3.8-flash",
 } as const;
 
 export type ModelKey = keyof typeof MODELS;
